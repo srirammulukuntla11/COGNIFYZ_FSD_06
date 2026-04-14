@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AuthSystem</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">AuthSystem</h1>
+            <div class="nav-links">
+                <span id="userName" class="user-name"></span>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Form Submission Section -->
+                <div class="dashboard-card">
+                    <h2>Submit New Form</h2>
+                    <form id="formSubmission">
+                        <div class="form-group">
+                            <label for="formType">Form Type</label>
+                            <select id="formType" required>
+                                <option value="">Select type</option>
+                                <option value="contact">Contact</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="application">Application</option>
+                                <option value="survey">Survey</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="formData">Form Data (JSON format)</label>
+                            <textarea id="formData" rows="4" placeholder='{"message": "Hello", "subject": "Test"}' required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Form</button>
+                    </form>
+                    <div id="formMessage" class="message"></div>
+                </div>
+
+                <!-- Form Submissions List -->
+                <div class="dashboard-card">
+                    <h2>My Form Submissions</h2>
+                    <div id="submissionsList" class="submissions-list">
+                        <p>Loading submissions...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
